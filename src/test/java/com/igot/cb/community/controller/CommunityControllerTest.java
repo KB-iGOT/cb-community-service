@@ -3,6 +3,7 @@ package com.igot.cb.community.controller;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.igot.cb.community.service.CommunityManagementService;
+import com.igot.cb.community.service.TelemetryService;
 import com.igot.cb.pores.elasticsearch.dto.SearchCriteria;
 import com.igot.cb.pores.util.ApiResponse;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +20,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -27,13 +29,16 @@ class CommunityControllerTest {
     @Mock
     private CommunityManagementService communityManagementService;
 
+    @Mock
+    private TelemetryService telemetryService;
+
     private CommunityController controller;
 
     private final ObjectMapper mapper = new ObjectMapper();
 
     @BeforeEach
     void setUp() {
-        controller = new CommunityController(communityManagementService);
+        controller = new CommunityController(communityManagementService, telemetryService);
     }
 
     private ApiResponse response(HttpStatus status) {
@@ -141,10 +146,11 @@ class CommunityControllerTest {
         ApiResponse expected = response(HttpStatus.BAD_REQUEST);
         when(communityManagementService.searchCommunity(criteria)).thenReturn(expected);
 
-        ResponseEntity<ApiResponse> result = controller.search(criteria);
+        ResponseEntity<ApiResponse> result = controller.search(criteria, "token", "channel");
 
         assertSame(expected, result.getBody());
         assertEquals(HttpStatus.BAD_REQUEST, result.getStatusCode());
+        verify(telemetryService).pushSearchEvent(criteria, expected, "token", "channel");
     }
 
     @Test

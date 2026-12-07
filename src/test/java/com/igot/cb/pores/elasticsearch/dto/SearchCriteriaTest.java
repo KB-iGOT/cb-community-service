@@ -1,5 +1,6 @@
 package com.igot.cb.pores.elasticsearch.dto;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -7,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SearchCriteriaTest {
@@ -21,7 +23,7 @@ class SearchCriteriaTest {
         query.put("match", "value");
 
         SearchCriteria criteria = new SearchCriteria(
-            filterMap, requestedFields, 1, 10, "name", "asc", "search text", facets, query, true);
+            filterMap, requestedFields, 1, 10, "name", "asc", "search text", facets, query, true, null);
 
         assertEquals(filterMap, criteria.getFilterCriteriaMap());
         assertEquals(requestedFields, criteria.getRequestedFields());
@@ -33,6 +35,16 @@ class SearchCriteriaTest {
         assertEquals(facets, criteria.getFacets());
         assertEquals(query, criteria.getQuery());
         assertTrue(criteria.isOverrideCache());
+    }
+
+    @Test
+    void cdataIsReadFromJsonButNotWrittenSoItStaysOutOfTheCacheKey() throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        SearchCriteria criteria = mapper.readValue(
+            "{\"searchString\":\"ai\",\"cdata\":{\"id\":\"session-1\",\"type\":\"global-search\"}}", SearchCriteria.class);
+
+        assertEquals(Map.of("id", "session-1", "type", "global-search"), criteria.getCdata());
+        assertFalse(mapper.writeValueAsString(criteria).contains("cdata"));
     }
 
     @Test

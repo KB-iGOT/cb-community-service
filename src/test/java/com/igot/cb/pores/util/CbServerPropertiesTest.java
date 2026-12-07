@@ -32,6 +32,12 @@ class CbServerPropertiesTest {
         props.setRedisCommunityUserDataTtlSeconds(200L);
         props.setCommunityAdminJoinMaxUser(20);
         props.setJwtSecretKey("jwt-secret");
+        props.setTelemetryRawTopic("dev.telemetry.raw");
+        props.setTelemetryEnv("community");
+        props.setTelemetryDefaultChannel("channel");
+        props.setTelemetryPdataId("dev.community.service");
+        props.setTelemetryPdataPid("community-service");
+        props.setTelemetryPdataVer("1.0");
 
         assertEquals(100L, props.getSearchResultRedisTtl());
         assertEquals(50, props.getSearchStringMaxRegexLength());
@@ -55,5 +61,11 @@ class CbServerPropertiesTest {
         assertEquals(200L, props.getRedisCommunityUserDataTtlSeconds());
         assertEquals(20, props.getCommunityAdminJoinMaxUser());
         assertEquals("jwt-secret", props.getJwtSecretKey());
+        assertEquals("dev.telemetry.raw", props.getTelemetryRawTopic());
+        assertEquals("community", props.getTelemetryEnv());
+        assertEquals("channel", props.getTelemetryDefaultChannel());
+        assertEquals("dev.community.service", props.getTelemetryPdataId());
+        assertEquals("community-service", props.getTelemetryPdataPid());
+        assertEquals("1.0", props.getTelemetryPdataVer());
     }
 }

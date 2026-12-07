@@ -69,6 +69,7 @@ public class Constants {
     public static final String EXCEPTION_MSG_UPDATE = "Exception occurred while updating record to ";
     public static final String X_AUTH_USER_ORG_ID = "x-authenticated-user-orgid";
     public static final String X_AUTH_TOKEN = "x-authenticated-user-token";
+    public static final String X_CHANNEL_ID = "x-channel-id";
     public static final String INDEX_NAME = "community_entity_alias";
     public static final String ERROR = "ERROR";
     public static final String ERROR_WHILE_PROCESSING = "error while processing";

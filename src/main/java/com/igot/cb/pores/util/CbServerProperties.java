@@ -76,4 +76,22 @@ public class CbServerProperties {
 
     @Value("${jwt.secret.key}")
     private String jwtSecretKey;
+
+    @Value("${kafka.topic.telemetry.raw:}")
+    private String telemetryRawTopic;
+
+    @Value("${telemetry.env:community}")
+    private String telemetryEnv;
+
+    @Value("${telemetry.default.channel:}")
+    private String telemetryDefaultChannel;
+
+    @Value("${telemetry.pdata.id:dev.community.service}")
+    private String telemetryPdataId;
+
+    @Value("${telemetry.pdata.pid:community-service}")
+    private String telemetryPdataPid;
+
+    @Value("${telemetry.pdata.ver:1.0}")
+    private String telemetryPdataVer;
 }

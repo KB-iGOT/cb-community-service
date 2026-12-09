@@ -79,7 +79,7 @@ class CommunityManagementServiceImplReportTest {
         service = new CommunityManagementServiceImpl(esUtilService, cacheService, objectMapper,
             cbServerProperties, payloadValidation, communityEngagementRepository, accessTokenValidator,
             cassandraOperation, redisTemplate, categoryRepository, producer, userService,
-            notificationService, fileProcessService);
+            notificationService, fileProcessService, org.mockito.Mockito.mock(com.igot.cb.community.service.TelemetryService.class));
     }
 
     private Map<String, Object> reportPayload(String communityId, List<String> reasons, String otherReason) {

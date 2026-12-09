@@ -84,8 +84,10 @@ public class CommunityController {
     }
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse> search(@RequestBody SearchCriteria searchCriteria) {
-        ApiResponse response = communityManagementService.searchCommunity(searchCriteria);
+    public ResponseEntity<ApiResponse> search(@RequestBody SearchCriteria searchCriteria,
+                                              @RequestHeader(value = Constants.X_AUTH_TOKEN, required = false) String authToken,
+                                              @RequestHeader(value = Constants.X_CHANNEL_ID, required = false) String channel) {
+        ApiResponse response = communityManagementService.searchCommunity(searchCriteria, authToken, channel);
         return new ResponseEntity<>(response, response.getResponseCode());
     }
 

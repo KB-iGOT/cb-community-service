@@ -1,5 +1,6 @@
 package com.igot.cb.pores.elasticsearch.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,4 +35,9 @@ public class SearchCriteria {
     private Map<String, Object> query;
 
     private boolean overrideCache;
+
+    // Telemetry correlation data ({id, type} or a list of them). Write-only, so it is read from the
+    // request but never serialized into the search cache key.
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Object cdata;
 }

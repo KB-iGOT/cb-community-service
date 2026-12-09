@@ -109,7 +109,7 @@ class CommunityManagementServiceImplTest {
         service = new CommunityManagementServiceImpl(esUtilService, cacheService, objectMapper,
             cbServerProperties, payloadValidation, communityEngagementRepository, accessTokenValidator,
             cassandraOperation, redisTemplate, categoryRepository, producer, userService,
-            notificationService, fileProcessService);
+            notificationService, fileProcessService, org.mockito.Mockito.mock(com.igot.cb.community.service.TelemetryService.class));
 
         // Avoid touching the real cloud SDK: inject the mocked storage service directly,
         // bypassing the @PostConstruct init() that would call StorageServiceFactory.

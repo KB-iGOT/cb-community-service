@@ -2,7 +2,6 @@ package com.igot.cb.community.controller;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.igot.cb.community.service.CommunityManagementService;
-import com.igot.cb.community.service.TelemetryService;
 import com.igot.cb.pores.elasticsearch.dto.SearchCriteria;
 import com.igot.cb.pores.util.ApiResponse;
 import com.igot.cb.pores.util.Constants;
@@ -20,13 +19,10 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/community/v1")
 public class CommunityController {
     private final CommunityManagementService communityManagementService;
-    private final TelemetryService telemetryService;
 
     @Autowired
-    public CommunityController(CommunityManagementService communityManagementService,
-                               TelemetryService telemetryService) {
+    public CommunityController(CommunityManagementService communityManagementService) {
         this.communityManagementService = communityManagementService;
-        this.telemetryService = telemetryService;
     }
 
     @PostMapping("/create")
@@ -91,8 +87,7 @@ public class CommunityController {
     public ResponseEntity<ApiResponse> search(@RequestBody SearchCriteria searchCriteria,
                                               @RequestHeader(value = Constants.X_AUTH_TOKEN, required = false) String authToken,
                                               @RequestHeader(value = Constants.X_CHANNEL_ID, required = false) String channel) {
-        ApiResponse response = communityManagementService.searchCommunity(searchCriteria);
-        telemetryService.pushSearchEvent(searchCriteria, response, authToken, channel);
+        ApiResponse response = communityManagementService.searchCommunity(searchCriteria, authToken, channel);
         return new ResponseEntity<>(response, response.getResponseCode());
     }
 

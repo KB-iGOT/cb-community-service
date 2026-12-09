@@ -74,7 +74,7 @@ class CommunityManagementServiceImplCategoryTest {
         service = new CommunityManagementServiceImpl(esUtilService, cacheService, objectMapper,
             cbServerProperties, payloadValidation, communityEngagementRepository, accessTokenValidator,
             cassandraOperation, redisTemplate, categoryRepository, producer, userService,
-            notificationService, fileProcessService);
+            notificationService, fileProcessService, org.mockito.Mockito.mock(com.igot.cb.community.service.TelemetryService.class));
         ReflectionTestUtils.setField(service, "communityCategoryIndex", "community-category-index");
         ReflectionTestUtils.setField(service, "communityIndex", "community-index");
         lenient().when(accessTokenValidator.verifyUserToken(TOKEN)).thenReturn(USER_ID);

@@ -3,7 +3,6 @@ package com.igot.cb.community.controller;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.igot.cb.community.service.CommunityManagementService;
-import com.igot.cb.community.service.TelemetryService;
 import com.igot.cb.pores.elasticsearch.dto.SearchCriteria;
 import com.igot.cb.pores.util.ApiResponse;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,16 +28,13 @@ class CommunityControllerTest {
     @Mock
     private CommunityManagementService communityManagementService;
 
-    @Mock
-    private TelemetryService telemetryService;
-
     private CommunityController controller;
 
     private final ObjectMapper mapper = new ObjectMapper();
 
     @BeforeEach
     void setUp() {
-        controller = new CommunityController(communityManagementService, telemetryService);
+        controller = new CommunityController(communityManagementService);
     }
 
     private ApiResponse response(HttpStatus status) {
@@ -144,13 +140,12 @@ class CommunityControllerTest {
     void searchDelegatesAndReturnsServiceStatus() {
         SearchCriteria criteria = new SearchCriteria();
         ApiResponse expected = response(HttpStatus.BAD_REQUEST);
-        when(communityManagementService.searchCommunity(criteria)).thenReturn(expected);
+        when(communityManagementService.searchCommunity(criteria, "token", "channel")).thenReturn(expected);
 
         ResponseEntity<ApiResponse> result = controller.search(criteria, "token", "channel");
 
         assertSame(expected, result.getBody());
         assertEquals(HttpStatus.BAD_REQUEST, result.getStatusCode());
-        verify(telemetryService).pushSearchEvent(criteria, expected, "token", "channel");
     }
 
     @Test

@@ -139,9 +139,9 @@ class CommunityControllerTest {
     void searchDelegatesAndReturnsServiceStatus() {
         SearchCriteria criteria = new SearchCriteria();
         ApiResponse expected = response(HttpStatus.BAD_REQUEST);
-        when(communityManagementService.searchCommunity(criteria)).thenReturn(expected);
+        when(communityManagementService.searchCommunity(criteria, "token", "channel")).thenReturn(expected);
 
-        ResponseEntity<ApiResponse> result = controller.search(criteria);
+        ResponseEntity<ApiResponse> result = controller.search(criteria, "token", "channel");
 
         assertSame(expected, result.getBody());
         assertEquals(HttpStatus.BAD_REQUEST, result.getStatusCode());

@@ -76,7 +76,7 @@ class CommunityManagementServiceImplJoinTest {
         service = new CommunityManagementServiceImpl(esUtilService, cacheService, objectMapper,
             cbServerProperties, payloadValidation, communityEngagementRepository, accessTokenValidator,
             cassandraOperation, redisTemplate, categoryRepository, producer, userService,
-            notificationService, fileProcessService);
+            notificationService, fileProcessService, org.mockito.Mockito.mock(com.igot.cb.community.service.TelemetryService.class));
         org.springframework.test.util.ReflectionTestUtils.setField(service, "userCountUpdateTopic", "user-count-topic");
         lenient().when(accessTokenValidator.verifyUserToken(TOKEN)).thenReturn(USER_ID);
     }
@@ -661,7 +661,7 @@ class CommunityManagementServiceImplJoinTest {
         CommunityManagementServiceImpl limitedService = new CommunityManagementServiceImpl(esUtilService, cacheService,
             objectMapper, limitedProps, payloadValidation, communityEngagementRepository, accessTokenValidator,
             cassandraOperation, redisTemplate, categoryRepository, producer, userService, notificationService,
-            fileProcessService);
+            fileProcessService, org.mockito.Mockito.mock(com.igot.cb.community.service.TelemetryService.class));
         when(accessTokenValidator.verifyUserToken(TOKEN)).thenReturn(USER_ID);
 
         ApiResponse response = limitedService.adminJoinCommunity(request, TOKEN);

@@ -29,6 +29,9 @@ public interface CommunityManagementService {
 
     ApiResponse searchCommunity(SearchCriteria searchCriteria);
 
+    /** Community search for the API: runs the search, then pushes the SEARCH telemetry event. */
+    ApiResponse searchCommunity(SearchCriteria searchCriteria, String authToken, String channel);
+
     ApiResponse categoryCreate(JsonNode communityDetails, String authToken);
 
     ApiResponse readCategory(String categoryId, String authToken);

@@ -25,6 +25,7 @@ import com.igot.cb.community.repository.CommunityCategoryRepository;
 import com.igot.cb.community.repository.CommunityEngagementRepository;
 import com.igot.cb.community.service.CommunityManagementService;
 import com.igot.cb.community.service.NotificationService;
+import com.igot.cb.community.service.TelemetryService;
 import com.igot.cb.community.service.UserService;
 import com.igot.cb.pores.cache.CacheService;
 import com.igot.cb.pores.elasticsearch.dto.SearchCriteria;
@@ -111,6 +112,7 @@ public class CommunityManagementServiceImpl implements CommunityManagementServic
     private final UserService userService;
     private final NotificationService notificationService;
     private final FileProcessService fileProcessService;
+    private final TelemetryService telemetryService;
 
     @Autowired
     public CommunityManagementServiceImpl(EsUtilService esUtilService,
@@ -126,7 +128,8 @@ public class CommunityManagementServiceImpl implements CommunityManagementServic
             Producer producer,
             UserService userService,
             NotificationService notificationService,
-            FileProcessService fileProcessService) {
+            FileProcessService fileProcessService,
+            TelemetryService telemetryService) {
         this.esUtilService = esUtilService;
         this.cacheService = cacheService;
         this.objectMapper = objectMapper;
@@ -141,6 +144,7 @@ public class CommunityManagementServiceImpl implements CommunityManagementServic
         this.userService = userService;
         this.notificationService = notificationService;
         this.fileProcessService = fileProcessService;
+        this.telemetryService = telemetryService;
     }
 
     @PostConstruct
@@ -987,6 +991,13 @@ public class CommunityManagementServiceImpl implements CommunityManagementServic
                 HttpStatus.INTERNAL_SERVER_ERROR);
 
         }
+    }
+
+    @Override
+    public ApiResponse searchCommunity(SearchCriteria searchCriteria, String authToken, String channel) {
+        ApiResponse response = searchCommunity(searchCriteria);
+        telemetryService.pushSearchEvent(searchCriteria, response, authToken, channel);
+        return response;
     }
 
     @Override

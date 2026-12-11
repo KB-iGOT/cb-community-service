@@ -16,6 +16,7 @@ import com.igot.cb.community.kafka.producer.Producer;
 import com.igot.cb.community.repository.CommunityCategoryRepository;
 import com.igot.cb.community.repository.CommunityEngagementRepository;
 import com.igot.cb.community.service.NotificationService;
+import com.igot.cb.community.service.TelemetryService;
 import com.igot.cb.community.service.UserService;
 import com.igot.cb.pores.cache.CacheService;
 import com.igot.cb.pores.elasticsearch.dto.SearchCriteria;
@@ -49,6 +50,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -67,6 +69,7 @@ class CommunityManagementServiceImplSearchTest {
     @Mock private UserService userService;
     @Mock private NotificationService notificationService;
     @Mock private FileProcessService fileProcessService;
+    @Mock private TelemetryService telemetryService;
 
     private CommunityManagementServiceImpl service;
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -79,7 +82,7 @@ class CommunityManagementServiceImplSearchTest {
         service = new CommunityManagementServiceImpl(esUtilService, cacheService, objectMapper,
             cbServerProperties, payloadValidation, communityEngagementRepository, accessTokenValidator,
             cassandraOperation, redisTemplate, categoryRepository, producer, userService,
-            notificationService, fileProcessService);
+            notificationService, fileProcessService, telemetryService);
         ReflectionTestUtils.setField(service, "communityIndex", "community-index");
         ReflectionTestUtils.setField(service, "communityCategoryIndex", "community-category-index");
         ReflectionTestUtils.setField(service, "noOfPopularCommunities", 10);
@@ -112,6 +115,17 @@ class CommunityManagementServiceImplSearchTest {
         ApiResponse response = service.searchCommunity(criteria());
 
         assertEquals(HttpStatus.OK, response.getResponseCode());
+    }
+
+    @Test
+    void searchCommunityWithHeadersPushesSearchTelemetry() {
+        when(valueOperations.get(any(String.class))).thenReturn(resultWithData());
+        SearchCriteria criteria = criteria();
+
+        ApiResponse response = service.searchCommunity(criteria, "token", "channel");
+
+        assertEquals(HttpStatus.OK, response.getResponseCode());
+        verify(telemetryService).pushSearchEvent(criteria, response, "token", "channel");
     }
 
     @Test
